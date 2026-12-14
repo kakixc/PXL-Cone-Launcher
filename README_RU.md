@@ -9,9 +9,9 @@
 <p align="center"><b>Нативный Minecraft-лаунчер на базе PineconeMC / Prism Launcher.</b></p>
 
 > [!IMPORTANT]
-> **Первая публичная альфа 0.1.0-alpha.1 уже доступна.** PXL Cone активно разрабатывается: это версия для тестирования, а не стабильный релиз.
+> **Доступна публичная альфа 0.1.0-alpha.2: исправлены безопасность импорта CurseForge и авторизация Ely.by.** PXL Cone активно разрабатывается: это версия для тестирования, а не стабильный релиз.
 
-[Скачать для Windows или Linux](https://kakixc.github.io/PXL-Cone-Launcher/) · [Файлы релиза и изменения](https://github.com/kakixc/PXL-Cone-Launcher/releases/tag/v0.1.0-alpha.1)
+[Скачать для Windows или Linux](https://kakixc.github.io/PXL-Cone-Launcher/) · [Файлы релиза и изменения](https://github.com/kakixc/PXL-Cone-Launcher/releases/tag/v0.1.0-alpha.2)
 
 ## Как выглядит PXL Cone
 
@@ -86,7 +86,7 @@
 
 Основа — **C++ и Qt**, архитектура PineconeMC / Prism. Electron или встроенный web frontend как основа интерфейса не используются.
 
-Первая публичная альфа доступна в форматах **Windows Portable, Windows Setup и Linux AppImage**. [Скачать 0.1.0-alpha.1](https://github.com/kakixc/PXL-Cone-Launcher/releases/tag/v0.1.0-alpha.1) и ознакомиться с известными ограничениями можно на странице релиза.
+Текущая публичная альфа доступна в форматах **Windows Portable, Windows Setup и Linux AppImage**. [Скачать 0.1.0-alpha.2](https://github.com/kakixc/PXL-Cone-Launcher/releases/tag/v0.1.0-alpha.2) и ознакомиться с известными ограничениями можно на странице релиза.
 
 > [!WARNING]
 > **Linux AppImage — экспериментальная версия, которая пока не проверена вручную на настольной Linux-системе.** Запуск приложения, Minecraft и интеграция с рабочим столом не подтверждены.

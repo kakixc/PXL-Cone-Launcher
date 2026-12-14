@@ -59,3 +59,7 @@ Local staging regression tests:
 python tests/AlphaAssets_test.py
 node --test website/tests/downloads.test.mjs
 ```
+
+## Reusing an older build directory
+
+For alpha.2, configure with `-DLauncher_ELY_CLIENT_ID=pineconemc` when reusing an alpha.1 CMake cache. Changing the source default does not replace an existing cached client ID. Verify `Launcher_ELY_CLIENT_ID` in `CMakeCache.txt` before packaging. Custom application registrations can still override this value. Qt 6.8 or newer is required.

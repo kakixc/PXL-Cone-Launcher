@@ -1,6 +1,6 @@
 name: PXL Cone website
 
-# Publication is explicitly manual while the first alpha is being prepared.
+# Publication is explicitly manual.
 on:
   workflow_dispatch:
 
