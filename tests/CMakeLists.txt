@@ -1,5 +1,8 @@
 project(tests)
 
+ecm_add_test(FlameOverrides_test.cpp LINK_LIBRARIES Launcher_logic Qt${QT_VERSION_MAJOR}::Test
+    TEST_NAME FlameOverrides)
+
 ecm_add_test(DataLocation_test.cpp LINK_LIBRARIES Launcher_logic Qt${QT_VERSION_MAJOR}::Test
     TEST_NAME DataLocation)
 

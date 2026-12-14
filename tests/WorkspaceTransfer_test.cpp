@@ -88,6 +88,55 @@ class WorkspaceTransferTest : public QObject {
         put(destination + "/minecraft/mods/local.jar", "corrupt");
         QVERIFY(!Pxl::verifyInstance(restored, destination).isEmpty());
     }
+    void roundTripValidationCopy()
+    {
+        // Opt-in integration check against an explicitly prepared copy, never a live profile.
+        const auto sourceRoot = qEnvironmentVariable("PXL_TRANSFER_VALIDATION_SOURCE");
+        if (sourceRoot.isEmpty())
+            QSKIP("Set PXL_TRANSFER_VALIDATION_SOURCE to an isolated instance copy for the integration check.");
+        QTemporaryDir temporary;
+        QVERIFY(temporary.isValid());
+        Pxl::Workspace source;
+        source.root = sourceRoot;
+        source.name = "Hotfix validation copy";
+        INIFile sourceSettings;
+        QVERIFY(sourceSettings.loadFile(sourceRoot + "/instance.cfg"));
+        for (const auto* format : {"pxlconep", "pxlt"}) {
+            const auto archive = temporary.filePath(QString("copy.%1").arg(format));
+            QCOMPARE(Pxl::exportArchive(archive, {source}, {format, "offline", true, false}), QString());
+            Pxl::Manifest manifest;
+            QCOMPARE(Pxl::inspectArchive(archive, manifest, nullptr, true), QString());
+            QCOMPARE(manifest.instances.size(), 1);
+            const auto destination = temporary.filePath(format);
+            QVERIFY(QDir().mkpath(destination));
+            Pxl::Workspace restored;
+            QCOMPARE(Pxl::prepareArchiveInstance(archive, 0, destination, restored), QString());
+            QCOMPARE(Pxl::verifyInstance(restored, destination), QString());
+            int mods = 0, configs = 0, worlds = 0;
+            for (const auto& file : manifest.instances[0].files) {
+                if (!file.path.startsWith("minecraft/"))
+                    continue;
+                const auto relative = file.path.mid(QString("minecraft/").size());
+                QCOMPARE(Pxl::fileHash(destination + "/" + file.path), Pxl::fileHash(sourceRoot + "/.minecraft/" + relative));
+                mods += relative.startsWith("mods/") && relative.endsWith(".jar");
+                configs += relative.startsWith("config/");
+                worlds += relative.startsWith("saves/") && relative.endsWith("/level.dat");
+            }
+            QVERIFY(mods > 0);
+            QVERIFY(configs > 0);
+            QVERIFY(worlds > 0);
+            INIFile settings;
+            QVERIFY(settings.loadFile(destination + "/instance.cfg"));
+            QCOMPARE(settings.get("MaxMemAlloc", 0), sourceSettings.get("MaxMemAlloc", 0));
+            QCOMPARE(settings.get("OverrideMemory", false), sourceSettings.get("OverrideMemory", false));
+            QFile sourceComponents(sourceRoot + "/mmc-pack.json");
+            QFile restoredComponents(destination + "/mmc-pack.json");
+            QVERIFY(sourceComponents.open(QIODevice::ReadOnly));
+            QVERIFY(restoredComponents.open(QIODevice::ReadOnly));
+            QCOMPARE(QJsonDocument::fromJson(restoredComponents.readAll()), QJsonDocument::fromJson(sourceComponents.readAll()));
+            qInfo() << format << "round-trip verified:" << mods << "mod JARs," << configs << "config files," << worlds << "worlds";
+        }
+    }
     void transferTwoInstancesAndDefaultWorldExclusion()
     {
         QTemporaryDir temp;
